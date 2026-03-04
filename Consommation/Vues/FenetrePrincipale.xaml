@@ -1,0 +1,319 @@
+<Window x:Class="Consommation.Vues.Fenetreprincipale"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestion des Consommations Électriques"
+        Height="700" Width="1100"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F4F8">
+
+    <Window.Resources>
+
+        <Style x:Key="BoutonAjouter" TargetType="Button">
+            <Setter Property="Background" Value="#27AE60"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinWidth" Value="110"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1E8449"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#BDC3C7"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BoutonModifier" TargetType="Button">
+            <Setter Property="Background" Value="#2980B9"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinWidth" Value="110"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1A5276"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#BDC3C7"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BoutonSupprimer" TargetType="Button">
+            <Setter Property="Background" Value="#C0392B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinWidth" Value="110"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#922B21"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#BDC3C7"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BoutonAction" TargetType="Button">
+            <Setter Property="Background" Value="#8E44AD"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="MinWidth" Value="140"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#6C3483"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#BDC3C7"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+
+        <Style x:Key="GrilleData" TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E0E0E0"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F8F9FA"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="ColumnHeaderHeight" Value="34"/>
+            <Setter Property="RowHeight" Value="30"/>
+            <Setter Property="BorderBrush" Value="#CCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CanUserResizeRows" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+
+
+        <Border Grid.Row="0" Background="#1A252F">
+            <TextBlock Text="Gestion des Consommations Électriques"
+                       Foreground="White" FontSize="18" FontWeight="Bold"
+                       VerticalAlignment="Center" Margin="15,0"/>
+        </Border>
+
+
+        <TabControl Grid.Row="1" Margin="8" Background="White"
+                    SelectionChanged="OnOngletChange">
+
+
+            <TabItem Header="Zones" FontSize="13" Padding="10,5">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid x:Name="GrilleZones" Grid.Row="0" Style="{StaticResource GrilleData}"
+                              SelectionChanged="OnZoneSelectionnee">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="200"/>
+                            <DataGridTextColumn Header="Commentaire" Binding="{Binding Commentaire}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button x:Name="BtnAjouterZone" Content="Ajouter"
+                                Style="{StaticResource BoutonAjouter}" Click="OnAjouterZone"/>
+                        <Button x:Name="BtnModifierZone" Content="Modifier"
+                                Style="{StaticResource BoutonModifier}" Click="OnModifierZone"
+                                IsEnabled="False"/>
+                        <Button x:Name="BtnSupprimerZone" Content="Supprimer"
+                                Style="{StaticResource BoutonSupprimer}" Click="OnSupprimerZone"
+                                IsEnabled="False"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+
+            <TabItem Header="Types d'appareils" FontSize="13" Padding="10,5">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid x:Name="GrilleTypes" Grid.Row="0" Style="{StaticResource GrilleData}"
+                              SelectionChanged="OnTypeSelectionne">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="200"/>
+                            <DataGridTextColumn Header="Commentaire" Binding="{Binding Commentaire}" Width="*"/>
+                            <DataGridTextColumn Header="Facteur marche (%)" Binding="{Binding FacteurDeMarcheAffichage, StringFormat=0.0\%}" Width="120"/>
+                            <DataGridTextColumn Header="Conso. théorique (kW/h)" Binding="{Binding ConsommationTheorique}" Width="170"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button x:Name="BtnAjouterType" Content="Ajouter"
+                                Style="{StaticResource BoutonAjouter}" Click="OnAjouterType"/>
+                        <Button x:Name="BtnModifierType" Content="Modifier"
+                                Style="{StaticResource BoutonModifier}" Click="OnModifierType"
+                                IsEnabled="False"/>
+                        <Button x:Name="BtnSupprimerType" Content="Supprimer"
+                                Style="{StaticResource BoutonSupprimer}" Click="OnSupprimerType"
+                                IsEnabled="False"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+
+            <TabItem Header="Appareils" FontSize="13" Padding="10,5">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*" MinHeight="150"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="120"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Filtrer par zone :" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                        <ComboBox x:Name="FiltreZoneAppareils" Width="200" Height="28"
+                                  SelectionChanged="OnFiltreZoneAppareils"
+                                  DisplayMemberPath="Nom"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="GrilleAppareils" Grid.Row="1" Style="{StaticResource GrilleData}"
+                              SelectionChanged="OnAppareilSelectionne">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Zone" Binding="{Binding NomZone}" Width="120"/>
+                            <DataGridTextColumn Header="Qté" Binding="{Binding Quantite}" Width="50"/>
+                            <DataGridTextColumn Header="Dénomination" Binding="{Binding Denomination}" Width="180"/>
+                            <DataGridTextColumn Header="Type" Binding="{Binding NomType}" Width="150"/>
+                            <DataGridTextColumn Header="Conso. unitaire (kW/h)" Binding="{Binding ConsommationUnitaire}" Width="160"/>
+                            <DataGridTextColumn Header="Conso. max (kW/h)" Binding="{Binding ConsommationMaximale}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+
+                    <Border Grid.Row="2" Background="#2C3E50" Margin="0,6,0,2" Padding="8,4">
+                        <TextBlock x:Name="TitreUtilisations" Text="Utilisations de l'appareil sélectionné"
+                                   Foreground="White" FontSize="12" FontWeight="Bold"/>
+                    </Border>
+
+
+                    <DataGrid x:Name="GrilleUtilisations" Grid.Row="3" Style="{StaticResource GrilleData}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Début" Binding="{Binding DebutPeriode, StringFormat=dd/MM/yyyy HH:mm}" Width="140"/>
+                            <DataGridTextColumn Header="Fin" Binding="{Binding FinPeriode, StringFormat=dd/MM/yyyy HH:mm}" Width="140"/>
+                            <DataGridTextColumn Header="Quantité utilisée" Binding="{Binding Quantite}" Width="120"/>
+
+                            <DataGridTextColumn Header="% utilisation" Binding="{Binding PourcentageAffichage, StringFormat=0.0\%}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button x:Name="BtnAjouterAppareil" Content="Ajouter"
+                                Style="{StaticResource BoutonAjouter}" Click="OnAjouterAppareil"/>
+                        <Button x:Name="BtnSupprimerAppareil" Content="Supprimer (cascade)"
+                                Style="{StaticResource BoutonSupprimer}" Click="OnSupprimerAppareil"
+                                IsEnabled="False"/>
+                        <Button x:Name="BtnAjouterUtilisation" Content="Ajouter utilisation"
+                                Style="{StaticResource BoutonAction}" Click="OnAjouterUtilisation"
+                                IsEnabled="False"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+
+            <TabItem Header="Rapport" FontSize="13" Padding="10,5">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+
+                    <Border Grid.Row="0" Background="#EBF5FB" BorderBrush="#AED6F1"
+                            BorderThickness="1" Padding="12" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="Zone :" VerticalAlignment="Center"
+                                       FontWeight="Bold" Margin="0,0,8,0"/>
+                            <ComboBox x:Name="SelectZoneRapport" Grid.Column="1" Height="28"
+                                      DisplayMemberPath="Nom"/>
+
+                            <TextBlock Grid.Column="3" Text="Du :" VerticalAlignment="Center"
+                                       FontWeight="Bold" Margin="0,0,8,0"/>
+                            <DatePicker x:Name="DateDebutRapport" Grid.Column="4" Height="28"/>
+
+                            <TextBlock Grid.Column="6" Text="Au :" VerticalAlignment="Center"
+                                       FontWeight="Bold" Margin="0,0,8,0"/>
+                            <DatePicker x:Name="DateFinRapport" Grid.Column="7" Height="28"/>
+
+                            <Button Grid.Column="9" Content="Calculer"
+                                    Style="{StaticResource BoutonAction}" Click="OnCalculerRapport"
+                                    Margin="8,0,0,0"/>
+                        </Grid>
+                    </Border>
+
+
+                    <DataGrid x:Name="GrilleRapport" Grid.Row="1" Style="{StaticResource GrilleData}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Zone" Binding="{Binding NomZone}" Width="150"/>
+                            <DataGridTextColumn Header="Appareil" Binding="{Binding DenominationAppareil}" Width="200"/>
+                            <DataGridTextColumn Header="Consommation effective (kW/h)" Binding="{Binding ConsommationKwh, StringFormat=0.000000}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+
+                    <Border Grid.Row="2" Background="#1A252F" Padding="12,8" Margin="0,8,0,0">
+                        <TextBlock x:Name="TxtTotalRapport" Foreground="White" FontSize="14" FontWeight="Bold"
+                                   Text="Total : 0,000000 kW/h"/>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+
+        <Border Grid.Row="2" Background="#2C3E50">
+            <TextBlock x:Name="BarreEtat" Foreground="#ECF0F1" FontSize="11"
+                       VerticalAlignment="Center" Margin="10,0"
+                       Text="Prêt — Connecté à la base de données"/>
+        </Border>
+    </Grid>
+</Window>

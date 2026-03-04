@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Consommation</RootNamespace>
+    <AssemblyName>Consommation</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="8.0.33" />
+  </ItemGroup>
+
+  
+  <ItemGroup>
+    <Compile Include="..\GEBD_MySql\Db.cs" Link="GEBD_MySql\Db.cs" />
+    <Compile Include="..\GEBD_MySql\Db.Execute.cs" Link="GEBD_MySql\Db.Execute.cs" />
+    <Compile Include="..\GEBD_MySql\Db.Get.Row.cs" Link="GEBD_MySql\Db.Get.Row.cs" />
+    <Compile Include="..\GEBD_MySql\Db.Get.Rows.cs" Link="GEBD_MySql\Db.Get.Rows.cs" />
+    <Compile Include="..\GEBD_MySql\Db.Get.Value.cs" Link="GEBD_MySql\Db.Get.Value.cs" />
+    <Compile Include="..\GEBD_MySql\Db.Query.cs" Link="GEBD_MySql\Db.Query.cs" />
+    <Compile Include="..\GEBD_MySql\DbSettings.cs" Link="GEBD_MySql\DbSettings.cs" />
+  </ItemGroup>
+
+</Project>
