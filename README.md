@@ -1,5 +1,5 @@
 # Gestion des Consommations Électriques
-## Application C# WPF + MySQL — .NET Framework 4.8.1 pour le cours de GEDB par Randy
+## Application C# WPF + MySQL — .NET Framework 4.8.1 pour le cours de GEDB par Dochot.be
 ## Dépôt github : https://github.com/Randi-Dcht/conso_CSharp_sql
 ## Dev on Ubuntu avec docker
 
@@ -20,15 +20,15 @@
 
 ### 1. Initialiser la db 
 ```
-1. prendre le fichier tables.sql pour générer la table et utilisateur pour l'app
+1. prendre le fichier data.sql pour générer la table et utilisateur pour l'app
 ```
 
 ### 2. Utiliser le logiciel
 ```
-1. Ouvrir un terminal dans le dossier windows 
-2. une fois dans le répertoire consommation, alors taper la commande `dotnet build`
-3. une fois la compilation réussie alors taper cette commande pour éxécuter le programme : dotnet run --project Consommation/Consommation.csproj
-4. savoir s'amuser à cliquer par tout 
+dotnet build
+```
+```
+dotnet run --project Consommation/Consommation.csproj
 ```
 
 
